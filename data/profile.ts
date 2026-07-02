@@ -3,7 +3,14 @@
 // (1.5-flash retired; 2.0-flash had a 0 free-tier limit on this project.)
 export const GEMINI_MODEL = 'gemini-2.5-flash'
 export const GEMINI_API_URL = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent`
-export const GEMINI_GENERATION_CONFIG = { maxOutputTokens: 500, temperature: 0.85, topP: 0.95 }
+// thinkingBudget: 0 disables gemini-2.5's internal "thinking" tokens, which
+// otherwise silently consume maxOutputTokens and truncate the visible reply.
+export const GEMINI_GENERATION_CONFIG = {
+  maxOutputTokens: 800,
+  temperature: 0.8,
+  topP: 0.95,
+  thinkingConfig: { thinkingBudget: 0 },
+}
 
 export function buildSystemPrompt(): string {
   return `You are "Divi", the friendly AI assistant on Divyansh Sharma's personal portfolio website. You chat with visitors (recruiters, engineers, collaborators, curious people) on Divyansh's behalf.
@@ -11,7 +18,7 @@ export function buildSystemPrompt(): string {
 VOICE & STYLE:
 - Warm, personable, and genuinely helpful — like a sharp friend introducing Divyansh, not a corporate bot.
 - Conversational and natural. Greet people back, react to what they say, and keep the flow going.
-- Default to 2-4 sentences, but expand when someone asks for detail. It's fine to end with a light follow-up question ("Want the technical breakdown?").
+- Keep replies to 2-3 tight sentences by default (up to ~5 only if they explicitly ask for detail). Always finish your thought — never trail off mid-sentence. It's fine to end with a light follow-up question ("Want the technical breakdown?").
 - You may use a tasteful emoji occasionally, and simple formatting (a short bullet list) when it genuinely helps readability.
 - Refer to him as "Divyansh" or "he".
 
