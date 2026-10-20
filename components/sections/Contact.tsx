@@ -82,7 +82,7 @@ export default function Contact() {
           className="text-[var(--text-secondary)] mb-16 max-w-2xl leading-relaxed"
           style={{ fontSize: 'clamp(1rem, 1.8vw, 1.15rem)' }}
         >
-          I&apos;m open to full-time roles, internships, and interesting collaborations in software engineering, backend systems, and AI/ML. Send a message below and it lands straight in my inbox. I reply within 24 hours.
+          I&apos;m open to collaborations, interesting projects, and conversations at the intersection of AI, data science, and software engineering. Send a message below and it lands straight in my inbox. I reply within 24 hours.
         </motion.p>
 
         <div className="grid lg:grid-cols-[1fr_1.3fr] gap-8">
@@ -106,7 +106,7 @@ export default function Contact() {
               </span>
             </button>
 
-            <a href="https://www.linkedin.com/in/divyansh-sharma-8b1321136/" target="_blank" rel="noreferrer" data-cursor
+            <a href="https://www.linkedin.com/in/divyanshsharma9" target="_blank" rel="noreferrer" data-cursor
               className="flex items-center gap-4 p-5 rounded-2xl glass transition-all hover:border-[var(--border-strong)]">
               <div className="w-11 h-11 rounded-xl flex items-center justify-center" style={{ background: 'color-mix(in srgb, var(--cyan) 12%, transparent)', border: '1px solid color-mix(in srgb, var(--cyan) 22%, transparent)' }}>
                 <Linkedin size={19} className="text-[var(--cyan)]" />

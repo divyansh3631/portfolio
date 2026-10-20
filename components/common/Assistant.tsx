@@ -11,7 +11,7 @@ const MAX_MSGS = 10
 export default function Assistant() {
   const [open, setOpen] = useState(false)
   const [msgs, setMsgs] = useState<Msg[]>([
-    { role: 'assistant', content: "Hi! I'm Divyansh's assistant. Ask me about his experience, projects, skills, or how to reach him." },
+    { role: 'assistant', content: "Hi! I am Divyansh's assistant. Ask me about his current role at BCG, projects, technical skills, or research." },
   ])
   const [input, setInput] = useState('')
   const [loading, setLoading] = useState(false)
@@ -43,7 +43,7 @@ export default function Assistant() {
     const text = (override ?? input).trim()
     if (!text || loading || cooldown) return
     if (msgs.length >= MAX_MSGS + 1) {
-      setMsgs((m) => [...m, { role: 'assistant', content: "We've reached the session limit. Refresh the page to start a new conversation." }])
+      setMsgs((m) => [...m, { role: 'assistant', content: "We have reached the session limit. Refresh the page to start a new conversation." }])
       return
     }
 
@@ -60,7 +60,7 @@ export default function Assistant() {
       })
 
       if (res.status === 429) {
-        setMsgs((m) => [...m, { role: 'assistant', content: 'Rate limit hit — free tier allows 15 messages/min. Wait a moment and try again.' }])
+        setMsgs((m) => [...m, { role: 'assistant', content: 'Rate limit reached: free tier allows 15 messages per minute. Wait a moment and try again.' }])
         startCooldown(15)
       } else if (!res.ok) {
         setMsgs((m) => [...m, { role: 'assistant', content: offlineAnswer(text) }])
@@ -151,7 +151,7 @@ export default function Assistant() {
               {/* Suggested prompts — only before the first user turn */}
               {msgs.length === 1 && !loading && (
                 <div className="flex flex-wrap gap-2 pt-1">
-                  {['What has he built?', 'Tell me about Solar IQ', 'Is he open to roles?', 'What are his skills?'].map((s) => (
+                  {['What does he do at BCG?', 'Tell me about Solar IQ', 'What are his core skills?', 'Tell me about his research'].map((s) => (
                     <button
                       key={s}
                       onClick={() => send(s)}
@@ -173,7 +173,7 @@ export default function Assistant() {
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
                   onKeyDown={(e) => { if (e.key === 'Enter') send() }}
-                  placeholder={cooldown > 0 ? `Wait ${cooldown}s…` : 'Ask a question…'}
+                  placeholder={cooldown > 0 ? `Wait ${cooldown}s...` : 'Ask a question...'}
                   disabled={loading || cooldown > 0}
                   className="flex-1 bg-transparent text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] outline-none"
                 />

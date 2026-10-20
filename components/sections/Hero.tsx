@@ -3,7 +3,7 @@ import { useRef } from 'react'
 import { motion, useScroll, useTransform, useSpring } from 'framer-motion'
 import { Github, Linkedin, Mail, ArrowDown, Sparkles } from 'lucide-react'
 
-const TITLE_WORDS = ['Software', 'Engineer.']
+const TITLE_WORDS = ['Building Intelligent Systems', 'at the Intersection of AI, Data & Software Engineering.']
 
 const container = {
   hidden: {},
@@ -32,7 +32,7 @@ export default function Hero() {
           <motion.div variants={item}>
             <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono border border-white/[0.08] bg-white/[0.03] text-[var(--text-secondary)]">
               <span className="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse" />
-              Available for opportunities
+              AI Engineer @ BCG
             </span>
           </motion.div>
 
@@ -44,19 +44,14 @@ export default function Hero() {
             </h1>
           </motion.div>
 
-          {/* Title */}
-          <motion.div variants={item} className="flex flex-wrap justify-center items-center gap-2">
+          {/* Supporting headline */}
+          <motion.div variants={item} className="flex flex-col items-center gap-1">
             {TITLE_WORDS.map((w) => (
-              <span key={w} className="font-semibold text-[var(--text-secondary)]" style={{ fontSize: 'clamp(1.2rem, 3vw, 2rem)' }}>
+              <span key={w} className="font-semibold text-[var(--text-secondary)] text-center" style={{ fontSize: 'clamp(0.9rem, 2.2vw, 1.4rem)' }}>
                 {w}
               </span>
             ))}
           </motion.div>
-
-          {/* Tagline */}
-          <motion.p variants={item} className="max-w-xl text-[var(--text-secondary)] leading-relaxed" style={{ fontSize: 'clamp(0.95rem, 2vw, 1.15rem)' }}>
-            Building scalable software, backend systems, and AI-powered solutions.
-          </motion.p>
 
           {/* CTAs */}
           <motion.div variants={item} className="flex flex-wrap gap-4 justify-center">
@@ -79,7 +74,7 @@ export default function Hero() {
           <motion.div variants={item} className="flex items-center gap-5">
             {[
               { href: 'https://github.com/divyansh3631', icon: Github, label: 'GitHub' },
-              { href: 'https://www.linkedin.com/in/divyansh-sharma-8b1321136/', icon: Linkedin, label: 'LinkedIn' },
+              { href: 'https://www.linkedin.com/in/divyanshsharma9', icon: Linkedin, label: 'LinkedIn' },
               { href: 'mailto:divyansh3631@gmail.com', icon: Mail, label: 'Email' },
             ].map(({ href, icon: Icon, label }) => (
               <a key={href} href={href} target="_blank" rel="noreferrer" aria-label={label}

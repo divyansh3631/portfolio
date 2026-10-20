@@ -180,7 +180,7 @@ export default function WhyINeverStartCodingFirst() {
           <div className="mt-16 pt-8 border-t border-[var(--border)] flex flex-col sm:flex-row items-center justify-between gap-4">
             <div>
               <p className="text-sm font-semibold text-[var(--text-primary)]">Divyansh Sharma</p>
-              <p className="text-xs text-[var(--text-muted)]">Software Engineer · building things that matter</p>
+              <p className="text-xs text-[var(--text-muted)]">AI Engineer @ BCG · building things that matter</p>
             </div>
             <div className="flex gap-3">
               <Link href="/blog" className="px-5 py-2.5 rounded-full text-sm font-medium text-[var(--text-secondary)] border border-[var(--border-strong)] hover:border-[var(--indigo)] transition-all" data-cursor>

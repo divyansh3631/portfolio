@@ -58,7 +58,7 @@ export default function Research() {
                     style={isPublished
                       ? { background: 'rgba(52,211,153,0.12)', color: '#34d399', border: '1px solid rgba(52,211,153,0.25)' }
                       : { background: 'rgba(148,163,184,0.12)', color: 'var(--text-secondary)', border: '1px solid var(--border-strong)' }}>
-                    {isPublished ? '✓ IEEE Published' : 'Presented'}
+                    {isPublished ? 'IEEE Published' : 'Presented'}
                   </span>
                 </div>
 

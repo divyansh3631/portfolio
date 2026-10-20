@@ -89,7 +89,7 @@ export default function Preloader() {
             initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1 }}
             className="mt-4 text-xs font-mono text-[var(--text-muted)] tracking-widest uppercase"
           >
-            Software Engineer
+            AI Engineer @ BCG
           </motion.p>
         </motion.div>
       )}

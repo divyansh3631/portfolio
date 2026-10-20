@@ -1,12 +1,25 @@
 'use client'
 import { useRef } from 'react'
 import { motion, useInView } from 'framer-motion'
+import { Compass, TrendingUp, Cpu, Bot, Award, Lightbulb, Wrench, Mic, Zap, LucideIcon } from 'lucide-react'
 import { CERTIFICATES } from '@/data/profile'
 
 const CATEGORY_COLORS: Record<string, string> = {
   leadership: '#818cf8',
   technical: '#22d3ee',
   experience: '#34d399',
+}
+
+const CERT_ICONS: Record<string, LucideIcon> = {
+  compass: Compass,
+  'trending-up': TrendingUp,
+  cpu: Cpu,
+  bot: Bot,
+  award: Award,
+  lightbulb: Lightbulb,
+  wrench: Wrench,
+  mic: Mic,
+  zap: Zap,
 }
 
 export default function Certificates() {
@@ -36,6 +49,7 @@ export default function Certificates() {
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {CERTIFICATES.map((cert, i) => {
             const color = CATEGORY_COLORS[cert.category] ?? '#818cf8'
+            const Icon = CERT_ICONS[cert.icon] ?? Award
             return (
               <motion.div
                 key={cert.id}
@@ -45,9 +59,9 @@ export default function Certificates() {
                 className="rounded-2xl p-6 glass group hover:border-[var(--border-strong)] transition-colors duration-300 flex flex-col gap-4"
               >
                 <div className="flex items-start justify-between">
-                  <div className="w-11 h-11 rounded-xl flex items-center justify-center text-xl"
+                  <div className="w-11 h-11 rounded-xl flex items-center justify-center shrink-0"
                     style={{ background: `${color}12`, border: `1px solid ${color}25` }}>
-                    {cert.icon}
+                    <Icon size={19} style={{ color }} />
                   </div>
                   <div className="flex items-center gap-2">
                     <span className="text-[11px] px-2 py-0.5 rounded-full font-medium capitalize"

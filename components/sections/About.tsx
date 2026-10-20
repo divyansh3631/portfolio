@@ -6,21 +6,22 @@ import { MapPin, GraduationCap, Building2, FileText, Sparkles, Compass, Instagra
 const FACTS = [
   { icon: MapPin, label: 'Gurugram, India' },
   { icon: GraduationCap, label: 'B.Tech ENC · TIET \'26' },
-  { icon: Building2, label: 'SWE Intern @ Infollion' },
+  { icon: Building2, label: 'AI Engineer @ BCG' },
   { icon: FileText, label: 'IEEE Published Author' },
 ]
 
 const STATS = [
-  { value: '40+', label: 'Production PRs' },
+  { value: 'BCG', label: 'Current Employer' },
   { value: '1', label: 'IEEE Publication' },
   { value: '82→95%', label: 'ML Accuracy' },
   { value: '6', label: 'Shipped Projects' },
 ]
 
 const BIO = [
-  "I'm a final-year Electronics & Computer Engineering student building production web applications, backend services, and AI-powered systems. My work sits at the intersection of clean software architecture and data-driven engineering.",
-  "At Infollion Research Services, I ship peer-reviewed production code to a live React/TypeScript enterprise platform. That includes 40+ PRs, an AI Meeting Assistant integration, an automated agreement-generation workflow, and a fix for a critical financial data-integrity bug.",
-  "Outside of that, I published an IEEE paper on ML solar forecasting, presented research on sovereign AI architecture at IIT Roorkee, and built end-to-end IoT + ML systems with real-world impact.",
+  "Artificial Intelligence Engineer at Boston Consulting Group (BCG), with a background in Electronics & Computer Engineering and experience spanning software engineering, artificial intelligence, and data science.",
+  "Interested in building intelligent systems and scalable software solutions that bridge emerging AI capabilities with practical applications.",
+  "My technical interests include Generative AI, intelligent agents, LLM applications, RAG systems, machine learning, backend engineering, and software architecture.",
+  "Driven by continuous learning, experimentation, and solving meaningful engineering problems.",
 ]
 
 const itemAnim = {
@@ -147,7 +148,7 @@ export default function About() {
                 <p className="text-sm font-semibold text-[var(--text-primary)]">What I&apos;m interested in</p>
               </div>
               <div className="flex flex-wrap gap-2">
-                {['Backend Engineering', 'AI / ML', 'System Design', 'Data Engineering', 'Generative AI', 'Distributed Systems', 'Developer Tools'].map((tag) => (
+                {['Generative AI', 'Intelligent Agents', 'LLM Applications', 'RAG Systems', 'Machine Learning', 'Backend Engineering', 'Software Architecture', 'Data Science'].map((tag) => (
                   <span key={tag} className="px-3 py-1 rounded-full text-xs text-[var(--text-secondary)] bg-white/[0.04] border border-white/[0.07]">
                     {tag}
                   </span>

@@ -29,14 +29,14 @@ export default function Footer() {
               <span className="text-gradient">Divyansh Sharma</span>
             </p>
             <p className="text-sm text-[var(--text-secondary)] leading-relaxed max-w-sm">
-              Software Engineer building scalable software, backend systems, and AI-powered solutions. Currently interning at Infollion Research Services.
+              Artificial Intelligence Engineer at BCG, building intelligent systems at the intersection of AI, data science, and software engineering.
             </p>
             <div className="flex items-center gap-3 mt-5">
               <a href="https://github.com/divyansh3631" target="_blank" rel="noreferrer" aria-label="GitHub" data-cursor
                 className="w-9 h-9 rounded-full flex items-center justify-center border border-[var(--border-strong)] text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:border-[var(--indigo)] transition-all">
                 <Github size={16} />
               </a>
-              <a href="https://www.linkedin.com/in/divyansh-sharma-8b1321136/" target="_blank" rel="noreferrer" aria-label="LinkedIn" data-cursor
+              <a href="https://www.linkedin.com/in/divyanshsharma9" target="_blank" rel="noreferrer" aria-label="LinkedIn" data-cursor
                 className="w-9 h-9 rounded-full flex items-center justify-center border border-[var(--border-strong)] text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:border-[var(--indigo)] transition-all">
                 <Linkedin size={16} />
               </a>

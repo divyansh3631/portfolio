@@ -18,12 +18,12 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const post = getPost(slug)
   if (!post) return { title: 'Post not found' }
   return {
-    title: `${post.title} — Divyansh Sharma`,
+    title: `${post.title} · Divyansh Sharma`,
     description: post.excerpt,
   }
 }
 
-export default async function BlogPostPage({ params }: { params: Promise<{ slug: string }> }) {
+export default async function BlogPostPage({ params }: { params: Promise<{ slug: string }> }): Promise<React.JSX.Element> {
   const { slug } = await params
   const post = getPost(slug)
   const PostComponent = POST_COMPONENTS[slug]

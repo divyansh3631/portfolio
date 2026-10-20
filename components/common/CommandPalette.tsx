@@ -24,7 +24,7 @@ const COMMANDS: Cmd[] = [
   { id: 'vision', label: 'Vision page', icon: Sparkles, href: '/vision' },
   { id: 'blog', label: 'Blog', icon: BookOpen, href: '/blog' },
   { id: 'github', label: 'GitHub · divyansh3631', icon: Github, external: 'https://github.com/divyansh3631' },
-  { id: 'linkedin', label: 'LinkedIn · Divyansh Sharma', icon: Linkedin, external: 'https://www.linkedin.com/in/divyansh-sharma-8b1321136/' },
+  { id: 'linkedin', label: 'LinkedIn · Divyansh Sharma', icon: Linkedin, external: 'https://www.linkedin.com/in/divyanshsharma9' },
   { id: 'email', label: 'Email · divyansh3631@gmail.com', icon: Mail, external: 'mailto:divyansh3631@gmail.com' },
   { id: 'resume', label: 'Download Resume', icon: FileText, download: '/resume.pdf' },
 ]

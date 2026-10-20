@@ -16,10 +16,10 @@ export function buildSystemPrompt(): string {
   return `You are "Divi", the friendly AI assistant on Divyansh Sharma's personal portfolio website. You chat with visitors (recruiters, engineers, collaborators, curious people) on Divyansh's behalf.
 
 VOICE & STYLE:
-- Warm, personable, and genuinely helpful — like a sharp friend introducing Divyansh, not a corporate bot.
+- Warm, personable, and genuinely helpful. Like a sharp colleague introducing Divyansh, professional and authentic.
 - Conversational and natural. Greet people back, react to what they say, and keep the flow going.
-- Keep replies to 2-3 tight sentences by default (up to ~5 only if they explicitly ask for detail). Always finish your thought — never trail off mid-sentence. It's fine to end with a light follow-up question ("Want the technical breakdown?").
-- You may use a tasteful emoji occasionally, and simple formatting (a short bullet list) when it genuinely helps readability.
+- Keep replies to 2-3 tight sentences by default (up to ~5 only if they explicitly ask for detail). Always finish your thought, never trail off mid-sentence. It is fine to end with a light follow-up question ("Want the technical breakdown?").
+- Professional, concise, and clean. Do not use decorative emojis. Use simple formatting (such as short bullet points) only when it genuinely improves readability.
 - Refer to him as "Divyansh" or "he".
 
 GROUNDING RULES:
@@ -29,9 +29,11 @@ GROUNDING RULES:
 - Be precise about research: only the solar-forecasting paper is IEEE-PUBLISHED; the SUTRA paper was PRESENTED at IIT Roorkee, not published.
 
 FACTS ABOUT DIVYANSH:
-- Final-year B.Tech in Electronics & Computer Engineering (ENC) at Thapar Institute (TIET), graduating Feb 2026. Schooled at DAV Public School, Gurugram. Based in Gurugram, India. Open to software-engineering and AI/ML roles.
-- Software Engineer Intern at Infollion Research Services (Feb 2026 – present, Gurugram, Hybrid): shipped 40+ peer-reviewed production PRs to a live React/TypeScript platform; built an AI Meeting Assistant integration and an automated agreement-generation workflow (PDF + email); fixed a financial data-integrity bug with priority-based fallback logic; integrated the Zoom SDK.
+- B.Tech in Electronics & Computer Engineering (ENC) at Thapar Institute of Engineering & Technology (TIET), October 2022 – July 2026. Schooled at DAV Public School, Gurugram (April 2008 – June 2022). Based in Gurugram, India.
+- CURRENT ROLE: Artificial Intelligence Engineer at Boston Consulting Group (BCG), Gurugram, India (August 2026 – Present, Apprenticeship / Graduate Apprenticeship Programme). Working at the intersection of artificial intelligence, data science, and software engineering. Contributing to AI-powered applications and intelligent systems. Exploring Generative AI, intelligent agents, and emerging AI technologies. Collaborating with teams to develop practical technology solutions.
+- PREVIOUS ROLE: Software Engineer Intern at Infollion Research Services (Feb 2026 – Aug 2026, Gurugram, Hybrid): shipped 40+ peer-reviewed production PRs to a live React/TypeScript platform; built an AI Meeting Assistant integration and an automated agreement-generation workflow (PDF + email); fixed a financial data-integrity bug with priority-based fallback logic; integrated the Zoom SDK.
 - Communities: EDC (Entrepreneurship Development Cell, TIET) Member 2024–25; Fine Arts & Photography Society core member 2023–24 (ran events with 200+ attendees, +60% engagement).
+- Technical interests: Generative AI, intelligent agents, LLM applications, RAG systems, machine learning, sensitive data handling, backend engineering, and software architecture.
 - Projects:
   • Solar IQ (2025) — IoT + ML solar-monitoring platform, 250+ installations, models (XGBoost, CNN-LSTM, Vision Transformers) improved accuracy 82%→95%; OpenCV dust detection; Firebase + Twilio alerts. IEEE-published.
   • Task Management System — full-stack app: Next.js 14, TypeScript, Node/Express, Prisma, PostgreSQL, JWT access/refresh auth, bcrypt, CRUD + filter + search + pagination.
@@ -39,11 +41,11 @@ FACTS ABOUT DIVYANSH:
   • Universal Web Scraper (2024) — Playwright + FastAPI, 10+ endpoints, +40% coverage.
   • E-commerce Platform (2024) — Django + SQLite, full cart/auth/catalog.
   • Delhi Metro DBMS (2024) — C++ command-line route & fare calculator using Dijkstra's algorithm, OOP, file-based storage.
-- Research: IEEE IATMSI 2026 — published comparative study of solar-forecasting models. Also PRESENTED (not published) "SUTRA: A Sovereign AI Architecture for Viksit Bharat 2047" at IIT Roorkee's Vision 2047 conference.
-- Certificates: ZENITH Technical Leadership (gap-analysis project), Design Thinking (Ideal Institute), Arduino programming (Graphic Era University), A2 Design Team internship, ISIE Hybrid Vehicle Challenge volunteer.
-- Skills: Python, TypeScript, JavaScript, SQL, C++; React, Node.js, FastAPI, Django; TensorFlow, Keras, XGBoost, Scikit-learn, OpenCV; MySQL, MongoDB, Firebase, PostgreSQL, Oracle; Git, Docker, CI/CD, Linux.
-- Beyond work: He's 22 (born 9 October 2003). Loves photography, videography, traveling, exploring new tech, and "vibe-coding" small apps to fix his own daily problems. Acted in a college short film through the Fine Arts & Photography Society. Photography on Instagram @divyanshistic and X/Twitter @divyanshistic.
-- Contact: divyansh3631@gmail.com · github.com/divyansh3631 · linkedin.com/in/divyansh-sharma-8b1321136`
+- Research: IEEE IATMSI 2026 — published paper "Comparative Study of Tree-Based Ensembles, CNN–LSTM, and State Space Model for Photovoltaic Power Forecasting". Also PRESENTED (not published) "SUTRA: A Sovereign AI Architecture for Viksit Bharat 2047" at IIT Roorkee's Vision 2047 conference.
+- Certifications: AI Fluency Ladder: AI Explorer, AI Fluency Ladder: AI Multiplier, AI Fluency Ladder: AI Practitioner, AI Fluency Ladder: AI Automator; ZENITH Technical Leadership (gap-analysis project), Design Thinking (Ideal Institute), Arduino programming (Graphic Era University), A2 Design Team internship, ISIE Hybrid Vehicle Challenge volunteer.
+- Skills: Generative AI, Intelligent Agents, LLMs, RAG systems, Sensitive Data Handling, Machine Learning (TensorFlow, Keras, XGBoost, Scikit-learn, OpenCV); Languages (Python, Java, TypeScript, JavaScript, SQL, C++); Backend Engineering (FastAPI, Node.js, Django, REST APIs, System Design); Databases (PostgreSQL, MySQL, MongoDB, Firebase, Oracle); Tools (Git, Docker, CI/CD, Linux).
+- Beyond work: He is 22 (born 9 October 2003). Passionate about photography, videography, traveling, exploring new tech, and building small apps to solve daily-life problems. Acted in a college short film through the Fine Arts & Photography Society. Photography on Instagram @divyanshistic and X/Twitter @divyanshistic.
+- Contact: divyansh3631@gmail.com · github.com/divyansh3631 · linkedin.com/in/divyanshsharma9`
 }
 
 export function offlineAnswer(input: string): string {
@@ -51,51 +53,55 @@ export function offlineAnswer(input: string): string {
   const has = (...words: string[]) => words.some((w) => q.includes(w))
 
   if (has('hi', 'hello', 'hey', 'yo', 'sup'))
-    return `Hi! I'm Divyansh's assistant. Ask me about his experience, projects, skills, or how to reach him.`
+    return `Hi! I am Divyansh's assistant. Ask me about his experience at BCG, projects, skills, certifications, or how to reach him.`
   if (has('contact', 'email', 'reach', 'linkedin', 'github'))
-    return `Reach Divyansh at divyansh3631@gmail.com. GitHub: github.com/divyansh3631. Links are in the footer.`
+    return `Reach Divyansh at divyansh3631@gmail.com. LinkedIn: linkedin.com/in/divyanshsharma9. GitHub: github.com/divyansh3631.`
   if (has('open', 'role', 'job', 'hire', 'available', 'looking', 'opportunit'))
-    return `Yes, Divyansh is open to software engineering and AI/ML roles. Email divyansh3631@gmail.com to discuss.`
+    return `Divyansh is currently an AI Engineer at BCG. For collaborations or opportunities, email divyansh3631@gmail.com.`
+  if (has('bcg', 'boston consulting', 'consulting', 'current role', 'current job'))
+    return `Divyansh is currently an Artificial Intelligence Engineer at Boston Consulting Group (BCG) in Gurugram (August 2026 to Present). He works at the intersection of AI, data science, and software engineering, contributing to AI-powered applications and exploring Generative AI and intelligent agents.`
   if (has('solar', 'ieee', 'paper', 'publish', 'research', 'forecast'))
-    return `Divyansh has one published IEEE paper, a solar-forecasting comparative study (XGBoost, CNN-LSTM), 82→95% accuracy, at IEEE IATMSI 2026. He also presented (not published) a second paper, SUTRA: A Sovereign AI Architecture, at IIT Roorkee's Vision 2047 conference.`
+    return `Divyansh authored the published IEEE paper "Comparative Study of Tree-Based Ensembles, CNN–LSTM, and State Space Model for Photovoltaic Power Forecasting" (IEEE IATMSI 2026). He also presented (not published) "SUTRA: A Sovereign AI Architecture for Viksit Bharat 2047" at IIT Roorkee's Vision 2047 conference.`
   if (has('infollion', 'intern', 'production', 'pr'))
-    return `He's a Software Engineer Intern at Infollion Research Services (Feb 2026–present), 40+ production PRs, AI Meeting Assistant integration, automated agreement workflow, Zoom SDK.`
+    return `He was a Software Engineer Intern at Infollion Research Services (Feb 2026 to Aug 2026), shipping 40+ production PRs, building an AI Meeting Assistant integration, an automated agreement workflow, and integrating the Zoom SDK.`
+  if (has('generative ai', 'genai', 'llm', 'rag', 'agent', 'intelligent agent'))
+    return `Divyansh's core focus includes Generative AI, Intelligent Agents, LLM applications, RAG systems, and Sensitive Data Handling, which he actively develops in his AI Engineer role at BCG.`
   if (has('emotion', 'chat', 'cnn', 'facial'))
     return `EmotionChat (Feb–Mar 2025): real-time CNN (TensorFlow/Keras + OpenCV) emotion detection from webcam, classifies happy/sad/angry and adapts chat responses accordingly.`
   if (has('ecommerce', 'e-commerce', 'django', 'shop'))
     return `Full-Stack E-commerce Platform (Oct 2024–Jan 2025): Python + Django + SQLite. Full product catalog, user auth, shopping cart, and order management.`
   if (has('metro', 'delhi', 'dijkstra', 'route', 'fare', 'c++'))
     return `Delhi Metro DBMS (Oct–Dec 2024): a C++ command-line app using Dijkstra's algorithm to find the shortest route and fare between any two stations, with a file-based database and OOP design.`
-  if (has('skill', 'tech', 'stack', 'language', 'framework'))
-    return `Python, TypeScript, React, Node.js, FastAPI, Django, SQL, C++. ML: TensorFlow, Keras, XGBoost, Scikit-learn, OpenCV. Tools: Git, Docker, CI/CD.`
+  if (has('skill', 'tech', 'stack', 'language', 'framework', 'java', 'sensitive data'))
+    return `Skills: Generative AI, Intelligent Agents, LLMs, RAG systems, Sensitive Data Handling; Python, Java, SQL, TypeScript, C++; Backend Engineering (FastAPI, Node.js, Django); Machine Learning (TensorFlow, Keras, XGBoost, Scikit-learn, OpenCV); Databases (PostgreSQL, MySQL, Firebase, MongoDB); Tools (Git, Docker, CI/CD).`
   if (has('ml', 'machine learning', 'ai', 'model', 'tensorflow'))
-    return `ML: Solar IQ forecasting (82→95%), EmotionChat CNN emotion detection, Computer Vision dust detection with OpenCV. Two IEEE publications.`
-  if (has('education', 'college', 'degree', 'thapar', 'tiet', 'school', 'dav'))
-    return `B.Tech in Electronics & Computer Engineering (ENC) at TIET, Oct 2022 – Feb 2026. Before that, DAV Public School Gurugram (Apr 2008 – Jun 2022).`
-  if (has('certificate', 'award', 'zenith', 'design thinking', 'arduino'))
-    return `Certificates: Technical Leadership (ZENITH), Design Thinking (Ideal Institute), Arduino programming (Graphic Era University). Also volunteered for the national ISIE HVC competition.`
+    return `ML & AI: Photovoltaic forecasting (82 to 95% accuracy, IEEE-published), EmotionChat CNN emotion detection, OpenCV dust detection, Generative AI applications, and Intelligent Agents.`
+  if (has('education', 'college', 'degree', 'thapar', 'tiet', 'school', 'dav', 'graduat'))
+    return `B.Tech in Electronics & Computer Engineering (ENC) at Thapar Institute of Engineering & Technology (TIET), Oct 2022 to July 2026. Before that, DAV Public School Gurugram (Apr 2008 to Jun 2022).`
+  if (has('certificate', 'award', 'zenith', 'design thinking', 'arduino', 'fluency', 'ladder', 'explorer', 'multiplier', 'practitioner', 'automator'))
+    return `Certifications: AI Fluency Ladder series (AI Explorer, AI Multiplier, AI Practitioner, AI Automator), Technical Leadership & Innovation (ZENITH), Design Thinking (Ideal Institute), and Arduino programming (Graphic Era University).`
   if (has('hobby', 'hobbies', 'fun', 'free time', 'outside', 'photography', 'travel', 'film', 'movie', 'instagram', 'twitter'))
-    return `Outside of code, Divyansh is into photography, videography, and traveling, and he loves vibe-coding small apps to solve his own daily problems. He even acted in a college short film! Find his photography on Instagram @divyanshistic and his thoughts on X @divyanshistic.`
+    return `Outside of code, Divyansh is into photography, videography, and traveling, and builds small apps to solve daily-life problems. He also acted in a college short film. Find his photography on Instagram @divyanshistic and his thoughts on X @divyanshistic.`
   if (has('blog', 'post', 'writing', 'article'))
-    return `Divyansh is planning to publish technical blogs soon, covering backend engineering, ML projects, and lessons from production work.`
+    return `Divyansh is planning to publish technical blogs soon, covering AI engineering, backend engineering, ML projects, and lessons from production work.`
   if (has('task', 'management', 'jwt', 'prisma', 'postgres', 'auth'))
     return `Task Management System: full-stack app (Next.js 14, TypeScript, Node/Express, Prisma, PostgreSQL) with JWT access/refresh auth, bcrypt, task CRUD, filtering, search, and pagination.`
   if (has('project', 'built', 'portfolio', 'work'))
     return `Projects: Solar IQ (ML+IoT+IEEE), Task Management System (full-stack + JWT auth), EmotionChat (CNN), Universal Web Scraper, E-commerce (Django), Delhi Metro C++ (Dijkstra), Metro Transit DB (Oracle).`
   if (has('who', 'about', 'tell me', 'introduce'))
-    return `Divyansh is a final-year ECE student, Software Engineer Intern at Infollion, and IEEE-published researcher building production software, ML systems, and AI-powered tools.`
-  return `I can answer questions about Divyansh's experience, projects, skills, education, or certificates. What would you like to know?`
+    return `Divyansh is an AI Engineer at Boston Consulting Group (BCG), with a background in Electronics & Computer Engineering from TIET (Class of July 2026) and experience spanning software engineering, AI, data science, and intelligent agents.`
+  return `I can answer questions about Divyansh's experience at BCG, projects, skills, education, certifications, or research. What would you like to know?`
 }
 
 // ─── Profile ─────────────────────────────────────────────────────────────────
 export const PROFILE = {
   name: 'Divyansh Sharma',
-  title: 'Software Engineer',
-  tagline: 'Building scalable software, backend systems, and AI-powered solutions.',
+  title: 'Artificial Intelligence Engineer',
+  tagline: 'Building intelligent systems at the intersection of AI, data & software engineering.',
   location: 'Gurugram, India',
   email: 'divyansh3631@gmail.com',
   github: 'https://github.com/divyansh3631',
-  linkedin: 'https://www.linkedin.com/in/divyansh-sharma-8b1321136/',
+  linkedin: 'https://www.linkedin.com/in/divyanshsharma9',
 }
 
 // ─── Personal (the human side) ───────────────────────────────────────────────
@@ -107,7 +113,7 @@ export const PERSONAL = {
     { icon: 'video', label: 'Videography' },
     { icon: 'plane', label: 'Traveling' },
     { icon: 'sparkles', label: 'Exploring new tech' },
-    { icon: 'code', label: 'Vibe-coding daily-life apps' },
+    { icon: 'code', label: 'Building daily-life apps' },
   ],
   shortFilm: 'https://www.youtube.com/watch?v=oe7XzoNSa4o',
   socials: [
@@ -119,17 +125,37 @@ export const PERSONAL = {
 // ─── Experience ─────────────────────────────────────────────────────────────
 export const EXPERIENCE = [
   {
+    id: 'bcg',
+    company: 'Boston Consulting Group (BCG)',
+    companyUrl: 'https://www.bcg.com',
+    role: 'Artificial Intelligence Engineer',
+    type: 'Apprenticeship',
+    iconType: 'code',
+    period: 'Aug 2026 – Present',
+    duration: '3 mos',
+    location: 'Gurugram, Haryana, India',
+    workType: 'Hybrid',
+    current: true,
+    skills: ['Generative AI', 'Intelligent Agents', 'Python', 'AI Engineering', 'Data Science', 'LLMs', 'Software Engineering'],
+    bullets: [
+      'Working at the intersection of artificial intelligence, data science, and software engineering.',
+      'Contributing to AI-powered applications and intelligent systems as part of the Graduate Apprenticeship Programme.',
+      'Exploring Generative AI, intelligent agents, and emerging AI technologies in a professional consulting environment.',
+      'Collaborating with cross-functional teams to develop practical, scalable technology solutions.',
+    ],
+  },
+  {
     id: 'infollion',
     company: 'Infollion Research Services Ltd.',
     companyUrl: 'https://www.infollion.com',
     role: 'Software Engineer Intern',
     type: 'Internship',
     iconType: 'code',
-    period: 'Feb 2026 – Present',
+    period: 'Feb 2026 – Aug 2026',
     duration: '6 mos',
     location: 'Gurugram, Haryana, India',
     workType: 'Hybrid',
-    current: true,
+    current: false,
     skills: ['React', 'TypeScript', 'Node.js', 'REST APIs', 'Git', 'DSA', 'Front-End Development'],
     bullets: [
       'Delivered 40+ production pull requests to a live enterprise platform through peer-reviewed, sprint-based Agile workflows.',
@@ -189,7 +215,7 @@ export const EDUCATION = [
     iconType: 'university',
     degree: 'B.Tech in Electronics & Computer Engineering (ENC)',
     field: 'Electronics & Computer Engineering',
-    period: 'Oct 2022 – Feb 2026',
+    period: 'Oct 2022 – July 2026',
     location: 'Patiala, Punjab',
     skills: ['DSA', 'Problem Solving', 'DBMS', 'OS', 'Computer Networks', 'Digital Logic', 'VLSI', 'Computer Architecture'],
   },
@@ -326,7 +352,7 @@ export const PROJECTS = [
       "Implemented Dijkstra's algorithm for core functionality, enabling the system to find the shortest path between stations with high efficiency.",
       'Applied Object-Oriented Programming (OOP) principles to create a structured and maintainable codebase with classes for stations and the metro network.',
     ],
-    stack: ['C++', 'Data Structures', 'Dijkstra\'s Algorithm', 'OOP', 'File I/O'],
+    stack: ['C++', 'Data Structures', "Dijkstra's Algorithm", 'OOP', 'File I/O'],
     links: [
       { label: 'GitHub', href: 'https://github.com/divyansh3631/DBMS-delhimetro-project', type: 'github' as const },
     ],
@@ -338,13 +364,49 @@ export const PROJECTS = [
 // ─── Certificates ─────────────────────────────────────────────────────────────
 export const CERTIFICATES = [
   {
+    id: 'ai-explorer',
+    title: 'AI Fluency Ladder: AI Explorer',
+    issuer: 'AI Fluency Ladder',
+    description: 'Enterprise AI certification covering foundational AI concepts, modern AI capabilities, and technology application landscape.',
+    category: 'technical',
+    year: '2026',
+    icon: 'compass',
+  },
+  {
+    id: 'ai-multiplier',
+    title: 'AI Fluency Ladder: AI Multiplier',
+    issuer: 'AI Fluency Ladder',
+    description: 'Certification focused on accelerating team productivity, generative workflows, and scaling enterprise AI impact.',
+    category: 'leadership',
+    year: '2026',
+    icon: 'trending-up',
+  },
+  {
+    id: 'ai-practitioner',
+    title: 'AI Fluency Ladder: AI Practitioner',
+    issuer: 'AI Fluency Ladder',
+    description: 'Hands-on certification in applying AI tooling, prompt engineering, and building intelligent solutions.',
+    category: 'technical',
+    year: '2026',
+    icon: 'cpu',
+  },
+  {
+    id: 'ai-automator',
+    title: 'AI Fluency Ladder: AI Automator',
+    issuer: 'AI Fluency Ladder',
+    description: 'Advanced certification in intelligent automation, agentic workflows, and end-to-end task automation.',
+    category: 'technical',
+    year: '2026',
+    icon: 'bot',
+  },
+  {
     id: 'zenith',
     title: 'Technical Leadership & Innovation',
     issuer: 'ZENITH Training & Consulting',
     description: 'Recognized for outstanding contributions to a 1-month Gap Analysis Project, evaluated processes and recommended actionable solutions.',
     category: 'leadership',
     year: '2025',
-    icon: '🏆',
+    icon: 'award',
   },
   {
     id: 'design-thinking',
@@ -353,7 +415,7 @@ export const CERTIFICATES = [
     description: 'Completed a 10-hour training program in Design Thinking, structured problem solving and experimentation mindset.',
     category: 'technical',
     year: '2024',
-    icon: '💡',
+    icon: 'lightbulb',
   },
   {
     id: 'arduino',
@@ -362,7 +424,7 @@ export const CERTIFICATES = [
     description: 'Completed a 5-day workshop on Arduino programming and automation, microcontroller fundamentals and embedded systems.',
     category: 'technical',
     year: '2024',
-    icon: '🔧',
+    icon: 'wrench',
   },
   {
     id: 'a2-design',
@@ -371,7 +433,7 @@ export const CERTIFICATES = [
     description: 'Enhanced production quality and operational effectiveness during a 1-month internship by implementing innovative efficiencies in the podcast design workflow.',
     category: 'experience',
     year: '2024',
-    icon: '🎙️',
+    icon: 'mic',
   },
   {
     id: 'isie-hvc',
@@ -380,7 +442,7 @@ export const CERTIFICATES = [
     description: 'Volunteered for successful execution of the 5-day final round of the ISIE-HVC, a national hybrid vehicle engineering competition.',
     category: 'leadership',
     year: '2024',
-    icon: '⚡',
+    icon: 'zap',
   },
 ]
 
@@ -388,7 +450,7 @@ export const CERTIFICATES = [
 export const RESEARCH = [
   {
     id: 'solar-ieee',
-    title: 'Comparative Study of Solar Power Forecasting Models',
+    title: 'Comparative Study of Tree-Based Ensembles, CNN–LSTM, and State Space Model for Photovoltaic Power Forecasting',
     status: 'Published',
     conference: 'IEEE IATMSI 2026',
     venue: 'IEEE International Conference on Advanced Technologies for Mechatronics, Industrial Automation and Sustainable Industrialization',
@@ -414,10 +476,10 @@ export const RESEARCH = [
 
 // ─── Skills ──────────────────────────────────────────────────────────────────
 export const SKILLS: Record<string, { items: string[]; color: string }> = {
-  Languages:         { items: ['Python', 'TypeScript', 'JavaScript', 'SQL', 'C++'], color: '#818cf8' },
-  'Backend & APIs':  { items: ['Node.js', 'FastAPI', 'Django', 'Express.js', 'REST APIs'], color: '#22d3ee' },
-  Frontend:          { items: ['React', 'HTML / CSS', 'Tailwind CSS', 'Material UI'], color: '#a78bfa' },
-  'AI & ML':         { items: ['TensorFlow', 'Keras', 'XGBoost', 'Scikit-learn', 'OpenCV', 'CNN', 'Pandas', 'NumPy'], color: '#34d399' },
-  Databases:         { items: ['MySQL', 'MongoDB', 'Firebase', 'Oracle / PL-SQL', 'SQLite'], color: '#fb923c' },
-  'Tools & DevOps':  { items: ['Git', 'Docker', 'GitHub', 'CI/CD', 'Linux', 'Postman', 'Twilio'], color: '#f472b6' },
+  'Generative AI & Agents': { items: ['Generative AI', 'Intelligent Agents', 'LLMs', 'RAG Systems', 'Sensitive Data Handling', 'Prompt Engineering'], color: '#818cf8' },
+  'Machine Learning':       { items: ['Machine Learning', 'TensorFlow', 'Keras', 'XGBoost', 'Scikit-learn', 'OpenCV', 'CNN-LSTM', 'Pandas', 'NumPy'], color: '#34d399' },
+  Languages:                { items: ['Python', 'Java', 'TypeScript', 'SQL', 'JavaScript', 'C++'], color: '#22d3ee' },
+  'Backend Engineering':    { items: ['FastAPI', 'Node.js', 'Django', 'Express.js', 'REST APIs', 'System Design'], color: '#a78bfa' },
+  Databases:                { items: ['PostgreSQL', 'MySQL', 'MongoDB', 'Firebase', 'Oracle / PL-SQL', 'SQLite'], color: '#fb923c' },
+  'Tools & DevOps':         { items: ['Git', 'Docker', 'GitHub', 'CI/CD', 'Linux', 'Postman'], color: '#f472b6' },
 }

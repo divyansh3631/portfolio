@@ -15,15 +15,15 @@ const geistSans = Geist({ variable: '--font-geist-sans', subsets: ['latin'] })
 const geistMono = Geist_Mono({ variable: '--font-geist-mono', subsets: ['latin'] })
 
 export const metadata: Metadata = {
-  title: 'Divyansh Sharma — Software Engineer',
+  title: 'Divyansh Sharma · AI Engineer @ BCG',
   description:
-    'Software Engineer building scalable software, backend systems, and AI-powered solutions. IEEE-published. Infollion intern.',
-  keywords: ['Software Engineer', 'React', 'TypeScript', 'FastAPI', 'Machine Learning', 'Backend'],
+    'Artificial Intelligence Engineer at Boston Consulting Group (BCG). Building intelligent systems at the intersection of AI, data science, and software engineering. IEEE-published researcher.',
+  keywords: ['Artificial Intelligence Engineer', 'BCG', 'Generative AI', 'LLM', 'Machine Learning', 'Software Engineer', 'React', 'TypeScript', 'FastAPI', 'Backend'],
   authors: [{ name: 'Divyansh Sharma' }],
   creator: 'Divyansh Sharma',
   openGraph: {
-    title: 'Divyansh Sharma — Software Engineer',
-    description: 'Building scalable software, backend systems, and AI-powered solutions.',
+    title: 'Divyansh Sharma · AI Engineer @ BCG',
+    description: 'Building intelligent systems at the intersection of AI, data science, and software engineering.',
     type: 'website',
   },
 }

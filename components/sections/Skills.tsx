@@ -1,15 +1,7 @@
 'use client'
 import { useRef } from 'react'
 import { motion, useInView } from 'framer-motion'
-
-const SKILLS: Record<string, { items: string[]; color: string }> = {
-  Languages:         { items: ['Python', 'TypeScript', 'JavaScript', 'SQL', 'C++'], color: '#818cf8' },
-  'Backend & APIs':  { items: ['Node.js', 'FastAPI', 'Express.js', 'REST APIs'], color: '#22d3ee' },
-  Frontend:          { items: ['React', 'HTML / CSS', 'Tailwind CSS', 'Material UI'], color: '#a78bfa' },
-  'AI & ML':         { items: ['TensorFlow', 'XGBoost', 'Scikit-learn', 'OpenCV', 'CNN-LSTM', 'Pandas', 'NumPy'], color: '#34d399' },
-  Databases:         { items: ['MySQL', 'MongoDB', 'Firebase', 'Oracle / PL-SQL', 'SQLite'], color: '#fb923c' },
-  'Tools & DevOps':  { items: ['Git', 'Docker', 'GitHub', 'CI/CD', 'Linux', 'Postman'], color: '#f472b6' },
-}
+import { SKILLS } from '@/data/profile'
 
 export default function Skills() {
   const ref = useRef(null)
